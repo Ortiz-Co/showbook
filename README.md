@@ -42,3 +42,12 @@ Anyone who can sign in to the organization's Microsoft 365 can see, change and d
 - Earlier versions of shows (at most one an hour) and every deleted show are kept in the `doc_history` table.
 - Uploaded files are kept in the database (`file_parts`), up to 25 MB each. They are not in the backup file, and removing a file from a show does not delete it from the database.
 - Changing the client secret signs everyone out. Microsoft secrets expire, so note the date.
+
+## Design changes from Claude
+
+Design changes are tried out in the "ShowBook design" artifact in Claude: the same page as the live site, with made-up shows. Nothing changed there is live until the site owner asks for it to be pushed.
+
+1. Get the artifact's current `index.html` and run `python3 design/sync.py in <that file>`. It stops if the two pages no longer line up.
+2. Read the diff. Check that saving, sign-in and existing shows still work, and add any server changes a new feature needs (`isDoc` in `lib/db.js` checks the shape of a show).
+3. Show the site owner what will change. Push to `main` only after a yes.
+4. After changing the live page any other way, run `python3 design/sync.py out <folder>` and update the artifact, so the two match. First check the artifact for changes that are not live yet, so nothing is lost.
